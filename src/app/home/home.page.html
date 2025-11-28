@@ -1,0 +1,34 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Gráficos</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+
+  <ion-segment [(ngModel)]="tipoDeChartSeleccionado">
+    <ion-segment-button value="bar-chart">BAR CHART</ion-segment-button>
+    <ion-segment-button value="line-chart">LINE CHART</ion-segment-button>
+    <ion-segment-button value="pie-chart">PIE CHART</ion-segment-button>
+  </ion-segment>
+
+  <!-- BAR CHART -->
+  <ng-container *ngIf="tipoDeChartSeleccionado === 'bar-chart'">
+    <app-bar-chart
+      [backgroundColorCategorias]="backgroundColorCat"
+      [borderColorCategorias]="borderColorCat"
+      [categorias]="categorias">
+    </app-bar-chart>
+  </ng-container>
+
+  <!-- LINE CHART -->
+  <ng-container *ngIf="tipoDeChartSeleccionado === 'line-chart'">
+    <app-line-chart></app-line-chart>
+  </ng-container>
+
+  <!-- PIE CHART -->
+  <ng-container *ngIf="tipoDeChartSeleccionado === 'pie-chart'">
+    <app-pie-chart></app-pie-chart>
+  </ng-container>
+
+</ion-content>
